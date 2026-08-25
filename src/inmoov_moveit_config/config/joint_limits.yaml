@@ -1,0 +1,425 @@
+joint_limits:
+  eyes_pan_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 3.1
+    max_velocity: 1.0
+    min_position: -3.1
+  eyes_tilt_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 3.1
+    max_velocity: 1.0
+    min_position: -0.1
+  head_pan_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.57
+    max_velocity: 1.0
+    min_position: -1.57
+  head_roll_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 0.52
+    max_velocity: 1.0
+    min_position: -0.52
+  head_tilt_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 0.52
+    max_velocity: 1.0
+    min_position: -0.52
+  jaw_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 3.1
+    max_velocity: 1.0
+    min_position: -3.1
+  l_elbow_flex_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 0.1
+    max_velocity: 1.0
+    min_position: -2.6
+  l_eye_pan_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 0.5235987755982988
+    max_velocity: 1.0
+    min_position: -0.5235987755982988
+  l_index1_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.4835298641951802
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  l_index3_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.4835298641951802
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  l_index_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 3.1
+    max_velocity: 1.0
+    min_position: -3.1
+  l_middle1_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.4835298641951802
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  l_middle3_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.4835298641951802
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  l_middle_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 3.1
+    max_velocity: 1.0
+    min_position: -3.1
+  l_pinky1_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.4835298641951802
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  l_pinky3_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.4835298641951802
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  l_pinky4_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.4835298641951802
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  l_pinky_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.45
+    max_velocity: 1.0
+    min_position: -1.45
+  l_ring1_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.4835298641951802
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  l_ring3_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.4835298641951802
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  l_ring4_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.4835298641951802
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  l_ring_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 0.35
+    max_velocity: 1.0
+    min_position: -1.2
+  l_shoulder_lift_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.57
+    max_velocity: 1.0
+    min_position: -1.57
+  l_shoulder_out_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.5
+    max_velocity: 1.0
+    min_position: -1.5
+  l_thumb1_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.1344640137963142
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  l_thumb3_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.1344640137963142
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  l_thumb_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 3.1
+    max_velocity: 1.0
+    min_position: -3.1
+  l_upper_arm_roll_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.57
+    max_velocity: 1.0
+    min_position: -1.57
+  l_wrist_roll_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.57
+    max_velocity: 1.0
+    min_position: -1.57
+  r_elbow_flex_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 0.1
+    max_velocity: 1.0
+    min_position: -2.6
+  r_index1_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.4835298641951802
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  r_index3_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.4835298641951802
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  r_index_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 3.1
+    max_velocity: 1.0
+    min_position: -3.1
+  r_middle1_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.4835298641951802
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  r_middle3_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.4835298641951802
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  r_middle_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 3.1
+    max_velocity: 1.0
+    min_position: -3.1
+  r_pinky1_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.4835298641951802
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  r_pinky3_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.4835298641951802
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  r_pinky4_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.4835298641951802
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  r_pinky_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.45
+    max_velocity: 1.0
+    min_position: -1.45
+  r_ring1_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.4835298641951802
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  r_ring3_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.4835298641951802
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  r_ring4_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.4835298641951802
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  r_ring_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 0.05
+    max_velocity: 1.0
+    min_position: 0.0
+  r_shoulder_lift_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.57
+    max_velocity: 1.0
+    min_position: -1.57
+  r_shoulder_out_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.5
+    max_velocity: 1.0
+    min_position: -1.5
+  r_thumb1_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.1344640137963142
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  r_thumb3_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.1344640137963142
+    max_velocity: 1.0
+    min_position: -0.08726646259971647
+  r_thumb_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 3.1
+    max_velocity: 1.0
+    min_position: -3.1
+  r_upper_arm_roll_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.57
+    max_velocity: 1.0
+    min_position: -1.57
+  r_wrist_roll_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.57
+    max_velocity: 1.0
+    min_position: -1.57
+  waist_pan_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 1.57
+    max_velocity: 1.0
+    min_position: -1.57
+  waist_roll_joint:
+    has_acceleration_limits: true
+    has_position_limits: true
+    has_velocity_limits: true
+    max_acceleration: 1.0
+    max_position: 0.15
+    max_velocity: 1.0
+    min_position: -0.15

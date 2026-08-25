@@ -1,0 +1,8 @@
+# ROS2 Colcon workspaces
+build/
+install/
+log/
+*.swp
+*.pyc
+__pycache__/
+.vscode/

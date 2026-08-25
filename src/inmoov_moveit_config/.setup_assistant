@@ -1,0 +1,11 @@
+moveit_setup_assistant_config:
+  URDF:
+    package: inmoov_description
+    relative_path: robots/inmoov.urdf.xacro
+    xacro_args: ""
+  SRDF:
+    relative_path: config/inmoov.srdf
+  CONFIG:
+    author_name: "Suraj"
+    author_email: "suraj@todo.todo"
+    generated_timestamp: 1782973200

@@ -1,0 +1,38 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+moveit_simple_controller_manager:
+  ros__parameters:
+    controller_names:
+      - right_arm_controller
+      - left_arm_controller
+      - head_controller
+    right_arm_controller:
+      type: FollowJointTrajectory
+      action_ns: follow_joint_trajectory
+      default: true
+      joints:
+        - r_shoulder_out_joint
+        - r_shoulder_lift_joint
+        - r_upper_arm_roll_joint
+        - r_elbow_flex_joint
+        - r_wrist_roll_joint
+    left_arm_controller:
+      type: FollowJointTrajectory
+      action_ns: follow_joint_trajectory
+      default: true
+      joints:
+        - l_shoulder_out_joint
+        - l_shoulder_lift_joint
+        - l_upper_arm_roll_joint
+        - l_elbow_flex_joint
+        - l_wrist_roll_joint
+    head_controller:
+      type: FollowJointTrajectory
+      action_ns: follow_joint_trajectory
+      default: true
+      joints:
+        - head_pan_joint
+        - head_tilt_joint
+        - head_roll_joint
