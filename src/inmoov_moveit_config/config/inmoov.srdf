@@ -7,9 +7,55 @@
     <group name="right_arm">
         <chain base_link="torso_link" tip_link="r_hand_link"/>
     </group>
+    <group name="both_arms">
+        <group name="left_arm"/>
+        <group name="right_arm"/>
+    </group>
     <group name="head">
         <chain base_link="torso_link" tip_link="head_link"/>
     </group>
+    <group name="right_hand">
+        <joint name="r_thumb_joint"/>
+        <joint name="r_thumb1_joint"/>
+        <joint name="r_thumb3_joint"/>
+        <joint name="r_index_joint"/>
+        <joint name="r_index1_joint"/>
+        <joint name="r_index3_joint"/>
+        <joint name="r_middle_joint"/>
+        <joint name="r_middle1_joint"/>
+        <joint name="r_middle3_joint"/>
+        <joint name="r_ring_joint"/>
+        <joint name="r_ring1_joint"/>
+        <joint name="r_ring3_joint"/>
+        <joint name="r_ring4_joint"/>
+        <joint name="r_pinky_joint"/>
+        <joint name="r_pinky1_joint"/>
+        <joint name="r_pinky3_joint"/>
+        <joint name="r_pinky4_joint"/>
+    </group>
+    <group name="left_hand">
+        <joint name="l_thumb_joint"/>
+        <joint name="l_thumb1_joint"/>
+        <joint name="l_thumb3_joint"/>
+        <joint name="l_index_joint"/>
+        <joint name="l_index1_joint"/>
+        <joint name="l_index3_joint"/>
+        <joint name="l_middle_joint"/>
+        <joint name="l_middle1_joint"/>
+        <joint name="l_middle3_joint"/>
+        <joint name="l_ring_joint"/>
+        <joint name="l_ring1_joint"/>
+        <joint name="l_ring3_joint"/>
+        <joint name="l_ring4_joint"/>
+        <joint name="l_pinky_joint"/>
+        <joint name="l_pinky1_joint"/>
+        <joint name="l_pinky3_joint"/>
+        <joint name="l_pinky4_joint"/>
+    </group>
+
+    <!-- END EFFECTORS -->
+    <end_effector name="right_hand" parent_link="r_hand_link" group="right_hand" parent_group="right_arm"/>
+    <end_effector name="left_hand" parent_link="l_hand_link" group="left_hand" parent_group="left_arm"/>
     
     <!-- GROUP STATES -->
     <group_state name="home" group="left_arm">
@@ -27,27 +73,217 @@
         <joint name="r_elbow_flex_joint" value="0" />
         <joint name="r_wrist_roll_joint" value="0" />
     </group_state>
-    
-    <group_state name="wave" group="right_arm">
-        <joint name="r_shoulder_out_joint" value="-1.047" />
-        <joint name="r_shoulder_lift_joint" value="0.0" />
-        <joint name="r_upper_arm_roll_joint" value="-1.5" />
-        <joint name="r_elbow_flex_joint" value="-1.0" />
-        <joint name="r_wrist_roll_joint" value="0" />
+
+    <!-- LEFT ARM CONVERSATIONAL GESTURES -->
+    <group_state name="wave" group="left_arm">
+        <joint name="l_shoulder_out_joint" value="0.6108"/>
+        <joint name="l_shoulder_lift_joint" value="-1.3090"/>
+        <joint name="l_upper_arm_roll_joint" value="0.0"/>
+        <joint name="l_elbow_flex_joint" value="-1.3962"/>
+        <joint name="l_wrist_roll_joint" value="1.5708"/>
     </group_state>
 
-    <group_state name="handshake" group="right_arm">
-        <joint name="r_shoulder_out_joint" value="-0.2" />
-        <joint name="r_shoulder_lift_joint" value="0.5" />
-        <joint name="r_upper_arm_roll_joint" value="0.0" />
-        <joint name="r_elbow_flex_joint" value="-0.5" />
-        <joint name="r_wrist_roll_joint" value="0" />
+    <group_state name="handshake" group="left_arm">
+        <joint name="l_shoulder_out_joint" value="0.1745"/>
+        <joint name="l_shoulder_lift_joint" value="-1.0472"/>
+        <joint name="l_upper_arm_roll_joint" value="0.0"/>
+        <joint name="l_elbow_flex_joint" value="-0.9599"/>
+        <joint name="l_wrist_roll_joint" value="1.5708"/>
+    </group_state>
+
+    <group_state name="explain" group="left_arm">
+        <joint name="l_shoulder_out_joint" value="0.4363"/>
+        <joint name="l_shoulder_lift_joint" value="-0.6981"/>
+        <joint name="l_upper_arm_roll_joint" value="0.6981"/>
+        <joint name="l_elbow_flex_joint" value="-0.6981"/>
+        <joint name="l_wrist_roll_joint" value="0.6981"/>
+    </group_state>
+
+    <group_state name="emphasize" group="left_arm">
+        <joint name="l_shoulder_out_joint" value="0.2618"/>
+        <joint name="l_shoulder_lift_joint" value="-0.8726"/>
+        <joint name="l_upper_arm_roll_joint" value="0.3490"/>
+        <joint name="l_elbow_flex_joint" value="-0.5236"/>
+        <joint name="l_wrist_roll_joint" value="0.3490"/>
+    </group_state>
+
+    <group_state name="think" group="left_arm">
+        <joint name="l_shoulder_out_joint" value="0.2618"/>
+        <joint name="l_shoulder_lift_joint" value="-0.8726"/>
+        <joint name="l_upper_arm_roll_joint" value="-0.6981"/>
+        <joint name="l_elbow_flex_joint" value="-1.3962"/>
+        <joint name="l_wrist_roll_joint" value="1.5708"/>
+    </group_state>
+
+    <group_state name="shrug" group="left_arm">
+        <joint name="l_shoulder_out_joint" value="0.8726"/>
+        <joint name="l_shoulder_lift_joint" value="-0.3490"/>
+        <joint name="l_upper_arm_roll_joint" value="0.6108"/>
+        <joint name="l_elbow_flex_joint" value="-0.6981"/>
+        <joint name="l_wrist_roll_joint" value="0.5236"/>
     </group_state>
     
+    <!-- RIGHT ARM CONVERSATIONAL GESTURES -->
+
+    <!-- Wave Pose -->
+    <group_state name="wave" group="right_arm">
+        <joint name="r_shoulder_out_joint" value="-0.6108"/>
+        <joint name="r_shoulder_lift_joint" value="-1.3090"/>
+        <joint name="r_upper_arm_roll_joint" value="0.0"/>
+        <joint name="r_elbow_flex_joint" value="-1.3962"/>
+        <joint name="r_wrist_roll_joint" value="-1.5708"/>
+    </group_state>
+
+    <!-- Handshake Pose -->
+    <group_state name="handshake" group="right_arm">
+        <joint name="r_shoulder_out_joint" value="-0.1745"/>
+        <joint name="r_shoulder_lift_joint" value="-1.0472"/>
+        <joint name="r_upper_arm_roll_joint" value="0.0"/>
+        <joint name="r_elbow_flex_joint" value="-0.9599"/>
+        <joint name="r_wrist_roll_joint" value="-1.5708"/>
+    </group_state>
+
+    <!-- Explain / Presentation Pose (Right Arm Only for LLM context) -->
+    <group_state name="explain" group="right_arm">
+        <joint name="r_shoulder_out_joint" value="-0.4363"/>
+        <joint name="r_shoulder_lift_joint" value="-0.6981"/>
+        <joint name="r_upper_arm_roll_joint" value="-0.6981"/>
+        <joint name="r_elbow_flex_joint" value="-0.6981"/>
+        <joint name="r_wrist_roll_joint" value="-0.6981"/>
+    </group_state>
+
+    <!-- Emphasize Pose (Using a slightly punchier explain variant) -->
+    <group_state name="emphasize" group="right_arm">
+        <joint name="r_shoulder_out_joint" value="-0.2618"/>
+        <joint name="r_shoulder_lift_joint" value="-0.8726"/>
+        <joint name="r_upper_arm_roll_joint" value="-0.3490"/>
+        <joint name="r_elbow_flex_joint" value="-0.5236"/>
+        <joint name="r_wrist_roll_joint" value="-0.3490"/>
+    </group_state>
+
+    <!-- Think Pose -->
+    <group_state name="think" group="right_arm">
+        <joint name="r_shoulder_out_joint" value="-0.2618"/>
+        <joint name="r_shoulder_lift_joint" value="-0.8726"/>
+        <joint name="r_upper_arm_roll_joint" value="0.6981"/>
+        <joint name="r_elbow_flex_joint" value="-1.3962"/>
+        <joint name="r_wrist_roll_joint" value="-1.5708"/>
+    </group_state>
+
+    <!-- Shrug Pose (Right Arm Only for LLM context) -->
+    <group_state name="shrug" group="right_arm">
+        <joint name="r_shoulder_out_joint" value="-0.8726"/>
+        <joint name="r_shoulder_lift_joint" value="-0.3490"/>
+        <joint name="r_upper_arm_roll_joint" value="-0.6108"/>
+        <joint name="r_elbow_flex_joint" value="-0.6981"/>
+        <joint name="r_wrist_roll_joint" value="-0.5236"/>
+    </group_state>
+
+    <!-- DUAL-ARM SYNCHRONIZED GESTURES -->
+    <group_state name="home" group="both_arms">
+        <joint name="l_shoulder_out_joint" value="0"/>
+        <joint name="l_shoulder_lift_joint" value="0"/>
+        <joint name="l_upper_arm_roll_joint" value="0"/>
+        <joint name="l_elbow_flex_joint" value="0"/>
+        <joint name="l_wrist_roll_joint" value="0"/>
+        <joint name="r_shoulder_out_joint" value="0"/>
+        <joint name="r_shoulder_lift_joint" value="0"/>
+        <joint name="r_upper_arm_roll_joint" value="0"/>
+        <joint name="r_elbow_flex_joint" value="0"/>
+        <joint name="r_wrist_roll_joint" value="0"/>
+    </group_state>
+
+    <group_state name="explain" group="both_arms">
+        <joint name="l_shoulder_out_joint" value="0.4363"/>
+        <joint name="l_shoulder_lift_joint" value="-0.6981"/>
+        <joint name="l_upper_arm_roll_joint" value="0.6981"/>
+        <joint name="l_elbow_flex_joint" value="-0.6981"/>
+        <joint name="l_wrist_roll_joint" value="0.6981"/>
+        <joint name="r_shoulder_out_joint" value="-0.4363"/>
+        <joint name="r_shoulder_lift_joint" value="-0.6981"/>
+        <joint name="r_upper_arm_roll_joint" value="-0.6981"/>
+        <joint name="r_elbow_flex_joint" value="-0.6981"/>
+        <joint name="r_wrist_roll_joint" value="-0.6981"/>
+    </group_state>
+
+    <group_state name="shrug" group="both_arms">
+        <joint name="l_shoulder_out_joint" value="0.8726"/>
+        <joint name="l_shoulder_lift_joint" value="-0.3490"/>
+        <joint name="l_upper_arm_roll_joint" value="0.6108"/>
+        <joint name="l_elbow_flex_joint" value="-0.6981"/>
+        <joint name="l_wrist_roll_joint" value="0.5236"/>
+        <joint name="r_shoulder_out_joint" value="-0.8726"/>
+        <joint name="r_shoulder_lift_joint" value="-0.3490"/>
+        <joint name="r_upper_arm_roll_joint" value="-0.6108"/>
+        <joint name="r_elbow_flex_joint" value="-0.6981"/>
+        <joint name="r_wrist_roll_joint" value="-0.5236"/>
+    </group_state>
+
+    <group_state name="emphasize" group="both_arms">
+        <joint name="l_shoulder_out_joint" value="0.2618"/>
+        <joint name="l_shoulder_lift_joint" value="-0.8726"/>
+        <joint name="l_upper_arm_roll_joint" value="0.3490"/>
+        <joint name="l_elbow_flex_joint" value="-0.5236"/>
+        <joint name="l_wrist_roll_joint" value="0.3490"/>
+        <joint name="r_shoulder_out_joint" value="-0.2618"/>
+        <joint name="r_shoulder_lift_joint" value="-0.8726"/>
+        <joint name="r_upper_arm_roll_joint" value="-0.3490"/>
+        <joint name="r_elbow_flex_joint" value="-0.5236"/>
+        <joint name="r_wrist_roll_joint" value="-0.3490"/>
+    </group_state>
+
+    <!-- HAND POSES -->
+    <group_state name="open" group="right_hand">
+        <joint name="r_thumb_joint" value="0"/>
+        <joint name="r_index_joint" value="0"/>
+        <joint name="r_middle_joint" value="0"/>
+        <joint name="r_ring_joint" value="0"/>
+        <joint name="r_pinky_joint" value="0"/>
+    </group_state>
+
+    <group_state name="close" group="right_hand">
+        <joint name="r_thumb_joint" value="1.0"/>
+        <joint name="r_index_joint" value="1.4"/>
+        <joint name="r_middle_joint" value="1.4"/>
+        <joint name="r_ring_joint" value="1.4"/>
+        <joint name="r_pinky_joint" value="1.4"/>
+    </group_state>
+
+    <group_state name="open" group="left_hand">
+        <joint name="l_thumb_joint" value="0"/>
+        <joint name="l_index_joint" value="0"/>
+        <joint name="l_middle_joint" value="0"/>
+        <joint name="l_ring_joint" value="0"/>
+        <joint name="l_pinky_joint" value="0"/>
+    </group_state>
+
+    <group_state name="close" group="left_hand">
+        <joint name="l_thumb_joint" value="1.0"/>
+        <joint name="l_index_joint" value="1.4"/>
+        <joint name="l_middle_joint" value="1.4"/>
+        <joint name="l_ring_joint" value="1.4"/>
+        <joint name="l_pinky_joint" value="1.4"/>
+    </group_state>
+
+    <!-- CONVERSATIONAL GESTURES: head -->
     <group_state name="home" group="head">
         <joint name="head_pan_joint" value="0" />
         <joint name="head_tilt_joint" value="0" />
         <joint name="head_roll_joint" value="0" />
+    </group_state>
+
+    <!-- nod: head tilted slightly down, like agreeing -->
+    <group_state name="nod" group="head">
+        <joint name="head_pan_joint" value="0" />
+        <joint name="head_tilt_joint" value="0.3" />
+        <joint name="head_roll_joint" value="0" />
+    </group_state>
+
+    <!-- tilt: head tilted to side, like curious/thinking -->
+    <group_state name="tilt" group="head">
+        <joint name="head_pan_joint" value="0" />
+        <joint name="head_tilt_joint" value="0.1" />
+        <joint name="head_roll_joint" value="0.3" />
     </group_state>
     
     <!-- DISABLE COLLISIONS (Adjacent links) -->

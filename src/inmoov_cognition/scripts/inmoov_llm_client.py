@@ -6,6 +6,7 @@ import json
 import time
 import urllib.request
 import urllib.error
+import threading
 
 # Allow importing the api from the same directory or system install path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -15,18 +16,36 @@ except ImportError:
     sys.path.append('/inmoov_ws/install/inmoov_cognition/lib/inmoov_cognition')
     from inmoov_api import InMoovRobot
 
-SYSTEM_PROMPT = """InMoov robot brain. Respond ONLY with a raw JSON array of actions. No markdown formatting, no backticks.
+SYSTEM_PROMPT = """InMoov robot conversational brain. Respond ONLY with a raw JSON object containing 'speech' and 'gestures'. No markdown, no backticks, no explanation.
 
-Actions:
-1. {"action": "move_to_pose", "group_name": "right_arm"|"left_arm"|"head", "pose_name": "home"|"wave"|"handshake"}
-2. {"action": "move_joints", "group_name": "head"|"right_arm"|"left_arm", "joints_dict": {joint_name: radians}}
-   Joints:
-   - head: 'head_pan_joint' (-1.57 to 1.57, positive is right, negative is left), 'head_tilt_joint' (-0.52 to 0.52), 'head_roll_joint' (-0.52 to 0.52)
-   - right_arm / left_arm: 'shoulder_out_joint', 'shoulder_lift_joint', 'upper_arm_roll_joint', 'elbow_flex_joint' (-2.6 to 0.1), 'wrist_roll_joint' (prefix 'r_' or 'l_') (limits: -1.57 to 1.57 unless noted)
-3. {"action": "sleep", "seconds": float}
+Format:
+{
+  "speech": "Your spoken response to the user.",
+  "gestures": [
+    {"action": "move_to_pose", "group_name": "right_arm", "pose_name": "explain", "delay_seconds": 0.0}
+  ]
+}
 
-Example input: "Look left and wave"
-Example output: [{"action": "move_joints", "group_name": "head", "joints_dict": {"head_pan_joint": -0.8}}, {"action": "move_to_pose", "group_name": "right_arm", "pose_name": "wave"}]"""
+IMPORTANT RULES:
+- ONLY use group_name "right_arm" or "head". NEVER use "left_arm".
+- Keep gestures list short (1-3 gestures max).
+- Use delay_seconds to time gestures with your speech.
+
+Available Poses:
+- right_arm: "home", "wave", "handshake", "explain", "emphasize", "think", "shrug"
+- head: "home", "nod", "tilt"
+
+Gesture meanings:
+- explain: open palm out to side, use when explaining something
+- emphasize: arm forward chopping, use when making a strong point
+- think: hand near chin, use when pondering a question
+- shrug: arms slightly raised, use when uncertain or saying "I don't know"
+- wave: greeting wave
+- nod: head tilts down, use when agreeing
+- tilt: head tilts to side, use when curious
+
+Example: {"speech": "That is a great question! Let me think about it.", "gestures": [{"action": "move_to_pose", "group_name": "head", "pose_name": "tilt", "delay_seconds": 0.0}, {"action": "move_to_pose", "group_name": "right_arm", "pose_name": "think", "delay_seconds": 0.5}]}
+"""
 
 def query_llama_cpp(prompt, server_url="http://127.0.0.1:8080/v1/chat/completions"):
     """
@@ -72,9 +91,9 @@ def parse_llm_response(text):
             lines = lines[:-1]
         text = "\n".join(lines).strip()
         
-    # Extract only the JSON array structure [...]
-    start = text.find('[')
-    end = text.rfind(']')
+    # Extract only the JSON object structure {...}
+    start = text.find('{')
+    end = text.rfind('}')
     if start != -1 and end != -1:
         text = text[start:end+1]
         
@@ -85,15 +104,16 @@ def parse_llm_response(text):
         print(f"Original Text:\n{text}")
         return None
 
-def execute_plan(robot, plan):
-    if not plan:
-        print("[LLM Orchestrator] No valid commands found in plan.")
+def execute_gestures(robot, gestures):
+    if not gestures:
         return
         
-    print(f"\n[LLM Orchestrator] Excuting generated plan with {len(plan)} actions:")
-    for idx, step in enumerate(plan):
+    for idx, step in enumerate(gestures):
+        delay = step.get("delay_seconds", 0.0)
+        if delay > 0:
+            time.sleep(delay)
+            
         action = step.get("action")
-        print(f"  Step {idx+1}: {step}")
         
         if action == "move_to_pose":
             group = step.get("group_name")
@@ -112,9 +132,27 @@ def execute_plan(robot, plan):
         elif action == "sleep":
             duration = step.get("seconds", 1.0)
             time.sleep(duration)
-            
         else:
             print(f"  [Warning] Unknown action type: {action}")
+
+def execute_plan(robot, plan):
+    if not plan:
+        print("[LLM Orchestrator] No valid commands found in plan.")
+        return
+        
+    speech = plan.get("speech", "")
+    gestures = plan.get("gestures", [])
+    
+    # Run gestures in a separate thread so speech happens simultaneously
+    gesture_thread = threading.Thread(target=execute_gestures, args=(robot, gestures))
+    gesture_thread.start()
+    
+    # Output the speech
+    if speech:
+        print(f"\n[InMoov Says]: \"{speech}\"")
+        
+    # Wait for gestures to finish before returning prompt
+    gesture_thread.join()
 
 def main():
     print("==========================================================")

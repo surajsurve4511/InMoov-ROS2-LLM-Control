@@ -187,7 +187,7 @@
     <xacro:g_cover_color/>
   </gazebo>
 
-  <gazebo reference="r_corearm_link">
+  <gazebo reference="r_forearm_link">
     <xacro:g_cover_color/>
   </gazebo>
 

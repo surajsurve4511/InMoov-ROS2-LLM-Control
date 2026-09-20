@@ -172,9 +172,9 @@ joint_limits:
     has_position_limits: true
     has_velocity_limits: true
     max_acceleration: 1.0
-    max_position: 0.35
+    max_position: 1.4835298641951802
     max_velocity: 1.0
-    min_position: -1.2
+    min_position: -0.08726646259971647
   l_shoulder_lift_joint:
     has_acceleration_limits: true
     has_position_limits: true
@@ -348,9 +348,9 @@ joint_limits:
     has_position_limits: true
     has_velocity_limits: true
     max_acceleration: 1.0
-    max_position: 0.05
+    max_position: 1.4835298641951802
     max_velocity: 1.0
-    min_position: 0.0
+    min_position: -0.08726646259971647
   r_shoulder_lift_joint:
     has_acceleration_limits: true
     has_position_limits: true

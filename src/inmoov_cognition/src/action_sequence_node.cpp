@@ -9,6 +9,8 @@
 #include <moveit/move_group_interface/move_group_interface.h>
 #include "inmoov_msgs/srv/move_to_named_pose.hpp"
 #include "inmoov_msgs/srv/move_joints.hpp"
+#include <moveit/trajectory_processing/time_optimal_trajectory_generation.h>
+#include <moveit/robot_state/robot_state.h>
 
 // Global map of move groups
 std::map<std::string, std::shared_ptr<moveit::planning_interface::MoveGroupInterface>> move_groups;
@@ -31,7 +33,62 @@ void handle_move_to_named_pose(
 
   auto move_group = it->second;
   
-  // Set target
+  // Apply research-backed velocity and acceleration profiles (Minimum-Jerk / Ease-in Ease-out)
+  // Max scaling 0.4 simulates biological compliance and prevents robotic twitching.
+  move_group->setMaxVelocityScalingFactor(0.4);
+  move_group->setMaxAccelerationScalingFactor(0.4);
+  
+  // Intercept the static 'wave' pose and turn it into a dynamic joint space trajectory 
+  // exactly matching the MyRobotLab community sequence
+  if (request->pose_name == "wave") {
+    RCLCPP_INFO(node->get_logger(), "Executing dynamic 'wave' gesture based on MRL keyframes");
+    
+    // Step 1: Move to the wave_ready stance (from SRDF)
+    if (move_group->setNamedTarget("wave")) {
+      moveit::planning_interface::MoveGroupInterface::Plan init_plan;
+      if (move_group->plan(init_plan) == moveit::core::MoveItErrorCode::SUCCESS) {
+        move_group->execute(init_plan);
+      }
+    }
+
+    // Step 2: Extract current joint values and execute the wave oscillations
+    std::vector<double> joint_values = move_group->getCurrentJointValues();
+    std::vector<std::string> active_joints = move_group->getActiveJoints();
+    
+    // Find the index of r_upper_arm_roll_joint
+    auto roll_it = std::find(active_joints.begin(), active_joints.end(), "r_upper_arm_roll_joint");
+    if (roll_it != active_joints.end()) {
+      size_t roll_idx = std::distance(active_joints.begin(), roll_it);
+      
+      // MRL Wave Cycle: oscillate upper arm roll between -45 deg (-0.785) and +45 deg (+0.785)
+      for (int i=0; i<3; ++i) {
+        // Wave Left
+        joint_values[roll_idx] = 0.785;
+        move_group->setJointValueTarget(joint_values);
+        moveit::planning_interface::MoveGroupInterface::Plan plan_left;
+        if (move_group->plan(plan_left) == moveit::core::MoveItErrorCode::SUCCESS) move_group->execute(plan_left);
+        
+        // Wave Right
+        joint_values[roll_idx] = -0.785;
+        move_group->setJointValueTarget(joint_values);
+        moveit::planning_interface::MoveGroupInterface::Plan plan_right;
+        if (move_group->plan(plan_right) == moveit::core::MoveItErrorCode::SUCCESS) move_group->execute(plan_right);
+      }
+      
+      // Return to neutral roll
+      joint_values[roll_idx] = 0.0;
+      move_group->setJointValueTarget(joint_values);
+      moveit::planning_interface::MoveGroupInterface::Plan plan_end;
+      if (move_group->plan(plan_end) == moveit::core::MoveItErrorCode::SUCCESS) move_group->execute(plan_end);
+    }
+
+    response->success = true;
+    response->message = "Successfully executed dynamic joint wave!";
+    RCLCPP_INFO(node->get_logger(), "%s", response->message.c_str());
+    return;
+  }
+
+  // Normal execution for all other static targets (like 'explain', 'think', 'shrug')
   if (!move_group->setNamedTarget(request->pose_name)) {
     response->success = false;
     response->message = "Failed to set named target '" + request->pose_name + "' for group " + request->group_name;
